@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROAST &amp; ROOT | محمصة ومقهى قهوة مختصة</title>
+
+  <!-- استيراد خط Cairo بجميع الأوزان من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- استيراد مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- إعدادات Tailwind المخصصة لألوان الهوية البصرية وخط Cairo -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            warmWhite: '#F7F3EB',
+            creamCard: '#FDFBF7',
+            olive: {
+              DEFAULT: '#5E7358',
+              dark: '#4B5D46',
+              light: '#E8EDE6',
+            },
+            espresso: {
+              DEFAULT: '#2F241F',
+              soft: '#52443D',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(47, 36, 31, 0.08)',
+            card: '0 4px 20px -4px rgba(47, 36, 31, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F7F3EB;
+      color: #2F241F;
+      overflow-x: hidden;
+    }
+
+    /* شريط تمرير مخصص بألوان الهوية */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5E7358;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4B5D46;
+    }
+
+    /* حركة ناعمة للظهور */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-warmWhite text-espresso antialiased selection:bg-olive selection:text-warmWhite">
+
+  <!-- ==================== شريط التنقل العلوي (Navbar) ==================== -->
+  <header class="sticky top-0 z-40 bg-warmWhite/95 backdrop-blur-md border-b border-espresso/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- الشعار واسم العلامة -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <!-- شعار ROAST & ROOT بصيغة SVG دقيقة مطابقة لدليل الهوية -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <!-- الإطار الدائري الخارجي -->
+              <circle cx="60" cy="60" r="54" stroke="#5E7358" stroke-width="5" fill="#F7F3EB"/>
+              <!-- خطوط الإشعاع حول حبة البن -->
+              <line x1="42" y1="26" x2="49" y2="31" stroke="#5E7358" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="78" y1="26" x2="71" y2="31" stroke="#5E7358" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- حبة البن العلوية -->
+              <g transform="translate(60, 27) rotate(28)">
+                <ellipse cx="0" cy="0" rx="6.5" ry="9.5" fill="#2F241F"/>
+                <path d="M0 -8.5 C-2 -3, 2 3, 0 8.5" stroke="#F7F3EB" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              </g>
+              <!-- قمع الترشيح V60 باللون الزيتوني -->
+              <path d="M36 42 H84 L71 64 H49 L36 42 Z" fill="#5E7358" stroke="#5E7358" stroke-width="3" stroke-linejoin="round"/>
+              <!-- خطوط التضليع الداخلية للقمع -->
+              <line x1="48" y1="44" x2="54" y2="63" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round"/>
+              <line x1="60" y1="44" x2="60" y2="63" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round"/>
+              <line x1="72" y1="44" x2="66" y2="63" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round"/>
+              <!-- قاعدة القمع -->
+              <rect x="44" y="64" width="32" height="4.5" rx="2.25" fill="#2F241F"/>
+              <!-- مقبض الإبريق الزجاجي -->
+              <path d="M74 73 H81 C87 73 90 77 90 83 C90 89 86 93 79 93 H75" stroke="#2F241F" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- جسم الإبريق الزجاجي (Server) -->
+              <path d="M47 69 H73 L79 89 C80.5 94 77 98 71 98 H49 C43 98 39.5 94 41 89 L47 69 Z" stroke="#2F241F" stroke-width="4" stroke-linejoin="round" fill="#F7F3EB"/>
+              <!-- سائل القهوة داخل الإبريق بلون الإسبرسو -->
+              <path d="M45.5 83 C51 85, 62 78, 73.5 81 L76 89 C77 92.5 74.5 94.5 71 94.5 H49 C45.5 94.5 43 92.5 44 89 L45.5 83 Z" fill="#2F241F"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-extrabold tracking-wide text-espresso leading-tight" dir="ltr">ROAST &amp; ROOT</span>
+            <span class="text-xs sm:text-sm font-medium text-olive">محمصة ومقهى قهوة مختصة</span>
+          </div>
+        </a>
+
+        <!-- روابط التنقل للشاشات الكبيرة -->
+        <nav class="hidden md:flex items-center gap-7 text-base font-semibold">
+          <a href="#home" class="text-espresso hover:text-olive transition-colors py-2">الرئيسية</a>
+          <a href="#story" class="text-espresso hover:text-olive transition-colors py-2">قصتنا وهويتنا</a>
+          <a href="#menu" class="text-espresso hover:text-olive transition-colors py-2">القائمة</a>
+          <a href="#roastery" class="text-espresso hover:text-olive transition-colors py-2">حبوب التحميص</a>
+          <a href="#contact" class="text-espresso hover:text-olive transition-colors py-2">تواصل معنا</a>
+        </nav>
+
+        <!-- أزرار السلة والقائمة الجانبية للجوال -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            onclick="toggleCart(true)"
+            aria-label="سلة الطلبات"
+            class="relative inline-flex items-center gap-2 bg-espresso text-warmWhite hover:bg-olive transition-colors px-4 py-2.5 rounded-full text-sm font-bold shadow-sm cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">السلة</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 text-xs font-extrabold rounded-full bg-olive text-warmWhite">0</span>
+          </button>
+
+          <!-- زر القائمة للهاتف -->
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="القائمة الرئيسية"
+            class="md:hidden p-2.5 rounded-xl border border-espresso/15 text-espresso hover:bg-olive/10 transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الجوال المنسدلة -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-espresso/10 space-y-1">
+        <a href="#home" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-olive/10 hover:text-olive">الرئيسية</a>
+        <a href="#story" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-olive/10 hover:text-olive">قصتنا وهويتنا</a>
+        <a href="#menu" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-olive/10 hover:text-olive">القائمة</a>
+        <a href="#roastery" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-olive/10 hover:text-olive">حبوب التحميص</a>
+        <a href="#contact" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-olive/10 hover:text-olive">تواصل معنا</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+  <section id="home" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+    <!-- لمسة خلفية ناعمة باللون الزيتوني -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-olive/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -right-24 w-80 h-80 rounded-full bg-espresso/5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- العمود النصي -->
+        <div class="lg:col-span-7 text-right space-y-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-olive/15 text-olive font-bold text-sm">
+            <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+            <span>تحميص طازج كل يوم • عمّان، الأردن</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-espresso leading-tight">
+            قهوة تضبط <span class="text-olive">إيقاع يومك</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-espresso-soft font-medium leading-relaxed max-w-2xl">
+            جذور دافئة، تحميص طازج بعناية، ومخبوزات اليوم.. تجربة قهوة مختصة تجمع أصالة الجذور وطقوس الصباح لتمنحك بداية متوازنة وحيوية في قلب عمّان.
+          </p>
+
+          <!-- شعار إنجليزي خفيف من دليل الهوية -->
+          <p class="text-sm sm:text-base font-semibold text-olive tracking-wide" dir="ltr">
+            Warm roots. Fresh roast. — Coffee for your daily rhythm.
+          </p>
+
+          <!-- أزرار الدعوة لاتخاذ إجراء (CTA) -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#menu"
+              class="inline-flex items-center justify-center gap-2 bg-espresso text-warmWhite hover:bg-olive transition-all duration-300 px-7 py-4 rounded-2xl text-base sm:text-lg font-bold shadow-soft"
+            >
+              <span>تعال واكتشف فنجانك</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#roastery"
+              class="inline-flex items-center justify-center gap-2 bg-creamCard text-espresso border-2 border-olive/30 hover:border-olive hover:bg-olive/10 transition-all duration-300 px-7 py-4 rounded-2xl text-base sm:text-lg font-bold"
+            >
+              <span>اطلب حبوب التحميص</span>
+            </a>
+          </div>
+
+          <!-- إحصائيات وركائز سريعة -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-olive">يومي</p>
+              <p class="text-xs sm:text-sm font-semibold text-espresso-soft">تحميص طازج</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-espresso">100%</p>
+              <p class="text-xs sm:text-sm font-semibold text-espresso-soft">مصادر أحادية مختارة</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-olive">طازجة</p>
+              <p class="text-xs sm:text-sm font-semibold text-espresso-soft">مخبوزات الصباح</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- البطاقة البصرية المستوحاة من منشور الهوية -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-md bg-olive p-6 sm:p-8 rounded-[2rem] shadow-soft text-warmWhite relative">
+            <!-- بطاقة الشعار الداخلية بالأبيض الدافئ -->
+            <div class="bg-warmWhite rounded-3xl p-8 flex flex-col items-center text-center shadow-card">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 mb-4">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                  <circle cx="60" cy="60" r="54" stroke="#5E7358" stroke-width="5" fill="#F7F3EB"/>
+                  <line x1="42" y1="26" x2="49" y2="31" stroke="#5E7358" stroke-width="3.2" stroke-linecap="round"/>
+                  <line x1="78" y1="26" x2="71" y2="31" stroke="#5E7358" stroke-width="3.2" stroke-linecap="round"/>
+                  <g transform="translate(60, 27) rotate(28)">
+                    <ellipse cx="0" cy="0" rx="6.5" ry="9.5" fill="#2F241F"/>
+                    <path d="M0 -8.5 C-2 -3, 2 3, 0 8.5" stroke="#F7F3EB" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                  </g>
+                  <path d="M36 42 H84 L71 64 H49 L36 42 Z" fill="#5E7358" stroke="#5E7358" stroke-width="3" stroke-linejoin="round"/>
+                  <line x1="48" y1="44" x2="54" y2="63" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="60" y1="44" x2="60" y2="63" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="72" y1="44" x2="66" y2="63" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="44" y="64" width="32" height="4.5" rx="2.25" fill="#2F241F"/>
+                  <path d="M74 73 H81 C87 73 90 77 90 83 C90 89 86 93 79 93 H75" stroke="#2F241F" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M47 69 H73 L79 89 C80.5 94 77 98 71 98 H49 C43 98 39.5 94 41 89 L47 69 Z" stroke="#2F241F" stroke-width="4" stroke-linejoin="round" fill="#F7F3EB"/>
+                  <path d="M45.5 83 C51 85, 62 78, 73.5 81 L76 89 C77 92.5 74.5 94.5 71 94.5 H49 C45.5 94.5 43 92.5 44 89 L45.5 83 Z" fill="#2F241F"/>
+                </svg>
+              </div>
+              <h2 class="text-2xl font-black text-espresso tracking-wider" dir="ltr">ROAST &amp; ROOT</h2>
+              <p class="text-sm font-semibold text-olive mt-1">محمصة ومقهى قهوة مختصة</p>
+            </div>
+
+            <!-- النص السفلي داخل البطاقة الزيتونية -->
+            <div class="text-center mt-6 space-y-2">
+              <p class="text-xl font-bold">تحميص طازج كل يوم</p>
+              <p class="text-sm text-warmWhite/90 font-medium">قهوة مختصة • قهوة عربية • مخبوزات</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== قسم قصتنا وهويتنا (Brand Story & Pillars) ==================== -->
+  <section id="story" class="py-16 sm:py-20 bg-creamCard border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-sm font-bold text-olive uppercase tracking-wider">تصوّر الهوية وقيمنا</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-espresso">هوية تجمع القهوة، الجذور، وطقوس اليوم</h2>
+        <p class="text-base sm:text-lg text-espresso-soft font-medium">
+          نؤمن أن فنجان القهوة ليس مجرد مشروب صباحي، بل هو طقس يومي يربطنا بالجذور الأصيلة ويمنح يومنا إيقاعه المتوازن.
+        </p>
+      </div>
+
+      <!-- ركائز العلامة الثلاث -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- الركيزة 1: القهوة المختصة -->
+        <div class="bg-warmWhite p-7 rounded-3xl border border-espresso/10 shadow-card hover:border-olive/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-olive/15 text-olive flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4v2m4-2v2m4-2v2" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-espresso mb-2">القهوة المختصة والعربية</h3>
+          <p class="text-espresso-soft text-sm sm:text-base leading-relaxed">
+            نُحضّر قهوتك بدقة عالية سواء عبر الترشيح اليدوي (V60) لإبراز الإيحاءات الفاكهية أو القهوة العربية الأصيلة الممزوجة بالهيل.
+          </p>
+        </div>
+
+        <!-- الركيزة 2: التحميص -->
+        <div class="bg-warmWhite p-7 rounded-3xl border border-espresso/10 shadow-card hover:border-olive/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-espresso text-warmWhite flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-espresso mb-2">التحميص الطازج بعناية</h3>
+          <p class="text-espresso-soft text-sm sm:text-base leading-relaxed">
+            نختار محاصيل البن من مصادر أحادية موثوقة ونحمّصها على دفعات صغيرة يومياً لنحافظ على نقاء النكهة وعذوبة القوام.
+          </p>
+        </div>
+
+        <!-- الركيزة 3: المخبوزات -->
+        <div class="bg-warmWhite p-7 rounded-3xl border border-espresso/10 shadow-card hover:border-olive/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-olive text-warmWhite flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-espresso mb-2">مخبوزات اليوم الطازجة</h3>
+          <p class="text-espresso-soft text-sm sm:text-base leading-relaxed">
+            تُخبز في مطبخنا كل صباح بمكونات طبيعية وزبدة فاخرة لتكون الرفيق المثالي لفنجان قهوتك الصباحي.
+          </p>
+        </div>
+      </div>
+
+      <!-- شريط سمات الشخصية -->
+      <div class="mt-10 bg-olive/10 rounded-2xl p-5 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-center">
+        <div class="flex items-center gap-2 font-bold text-espresso">
+          <span class="w-3 h-3 rounded-full bg-olive"></span>
+          <span>تجربة دافئة</span>
+        </div>
+        <div class="flex items-center gap-2 font-bold text-espresso">
+          <span class="w-3 h-3 rounded-full bg-espresso"></span>
+          <span>ببساطة عملية</span>
+        </div>
+        <div class="flex items-center gap-2 font-bold text-espresso">
+          <span class="w-3 h-3 rounded-full bg-olive"></span>
+          <span>طاقة حيوية</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== قسم القائمة التفاعلية (Menu Section) ==================== -->
+  <section id="menu" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2">
+          <span class="text-sm font-bold text-olive">اختر ما يناسب مزاجك</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-espresso">قائمة القهوة والمخبوزات</h2>
+        </div>
+
+        <!-- أزرار التصفية (Filter Tabs) -->
+        <div class="flex flex-wrap gap-2" id="menu-filters">
+          <button onclick="filterMenu('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-espresso text-warmWhite cursor-pointer">
+            الكل
+          </button>
+          <button onclick="filterMenu('specialty')" data-filter="specialty" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-creamCard text-espresso border border-espresso/15 hover:border-olive cursor-pointer">
+            القهوة المختصة
+          </button>
+          <button onclick="filterMenu('arabic')" data-filter="arabic" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-creamCard text-espresso border border-espresso/15 hover:border-olive cursor-pointer">
+            القهوة العربية
+          </button>
+          <button onclick="filterMenu('bakery')" data-filter="bakery" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-creamCard text-espresso border border-espresso/15 hover:border-olive cursor-pointer">
+            المخبوزات
+          </button>
+          <button onclick="filterMenu('beans')" data-filter="beans" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-creamCard text-espresso border border-espresso/15 hover:border-olive cursor-pointer">
+            حبوب التحميص
+          </button>
+        </div>
+      </div>
+
+      <!-- شبكة عرض المنتجات -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== قسم تغليف التحميص (Roastery Bags Showcase) ==================== -->
+  <section id="roastery" class="py-16 sm:py-24 bg-espresso text-warmWhite relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- وصف محمصة ROAST & ROOT -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-olive text-warmWhite text-xs font-bold">
+            من محمصتنا إلى منزلك
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black leading-tight">
+            قهوة من مصدر واحد.. <span class="text-olive-light">تحمّص بعناية</span>
+          </h2>
+          <p class="text-warmWhite/85 text-base sm:text-lg leading-relaxed">
+            صُممت عبوات التحميص الخاصة بنا بلون الإسبرسو الداكن مع ملصق أبيض دافئ وتفاصيل زيتونية هادئة، مزودة بصمام حفظ النكهة لإبقاء حبوب البن طازجة وكأنها خرجت للتو من المحمصة.
+          </p>
+
+          <ul class="space-y-3 text-sm sm:text-base text-warmWhite/90">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-olive flex items-center justify-center text-xs font-bold">✓</span>
+              <span>تحميص متوسط متوازن يناسب الترشيح والإسبرسو</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-olive flex items-center justify-center text-xs font-bold">✓</span>
+              <span>خيارات طحن مخصصة حسب أداة التحضير لديك (حبوب كاملة، V60، إسبرسو)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-olive flex items-center justify-center text-xs font-bold">✓</span>
+              <span>تاريخ التحميص مدوّن بدقة على كل كيس</span>
+            </li>
+          </ul>
+
+          <div class="pt-2">
+            <button
+              onclick="addToCartById(7)"
+              class="inline-flex items-center gap-3 bg-olive hover:bg-olive-dark text-warmWhite font-bold px-7 py-4 rounded-2xl transition-all shadow-lg cursor-pointer"
+            >
+              <span>أضف كيس إثيوبيا ييرغاتشيف (250غ) — 9.50 د.أ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- مجسم كيس القهوة المطابق لصفحة 5 من دليل الهوية -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="relative w-72 sm:w-80 bg-[#221915] rounded-t-3xl rounded-b-2xl p-6 pt-10 shadow-2xl border border-warmWhite/10">
+            <!-- الجزء العلوي للكيس (ختم الإغلاق) -->
+            <div class="w-full h-3 border-b border-dashed border-warmWhite/20 mb-6 flex justify-center">
+              <div class="w-12 h-1.5 bg-warmWhite/20 rounded-full -mt-3"></div>
+            </div>
+
+            <!-- الملصق الأبيض الدافئ #F7F3EB مع تفاصيل زيتونية #5E7358 -->
+            <div class="bg-warmWhite text-espresso rounded-2xl p-6 text-center shadow-inner border-t-8 border-olive space-y-4">
+              <!-- الشعار المصغر -->
+              <div class="w-16 h-16 mx-auto">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                  <circle cx="60" cy="60" r="54" stroke="#5E7358" stroke-width="5" fill="#F7F3EB"/>
+                  <g transform="translate(60, 27) rotate(28)">
+                    <ellipse cx="0" cy="0" rx="6.5" ry="9.5" fill="#2F241F"/>
+                  </g>
+                  <path d="M36 42 H84 L71 64 H49 L36 42 Z" fill="#5E7358"/>
+                  <rect x="44" y="64" width="32" height="4.5" rx="2.25" fill="#2F241F"/>
+                  <path d="M47 69 H73 L79 89 C80.5 94 77 98 71 98 H49 C43 98 39.5 94 41 89 L47 69 Z" stroke="#2F241F" stroke-width="4" fill="#F7F3EB"/>
+                  <path d="M45.5 83 C51 85, 62 78, 73.5 81 L76 89 C77 92.5 74.5 94.5 71 94.5 H49 C45.5 94.5 43 92.5 44 89 L45.5 83 Z" fill="#2F241F"/>
+                </svg>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-black tracking-wider text-espresso" dir="ltr">ROAST &amp; ROOT</h3>
+                <p class="text-xs font-bold text-olive mt-0.5">محمصة ومقهى</p>
+              </div>
+
+              <div class="h-px bg-espresso/10 w-3/4 mx-auto"></div>
+
+              <div class="space-y-1">
+                <p class="text-base font-extrabold text-espresso">قهوة من مصدر واحد</p>
+                <p class="text-xs font-semibold text-espresso-soft">إثيوبيا • إيحاءات الياسمين والخوخ</p>
+              </div>
+
+              <div class="inline-block px-3 py-1 rounded-full bg-olive/15 text-olive text-xs font-extrabold">
+                تحميص متوسط • 250g
+              </div>
+            </div>
+
+            <!-- قاعدة الكيس -->
+            <div class="mt-6 text-center text-[11px] text-warmWhite/40 tracking-widest" dir="ltr">
+              SINGLE ORIGIN SPECIALTY COFFEE
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== قسم الموقع والتواصل (Location & Contact) ==================== -->
+  <section id="contact" class="py-16 sm:py-24 bg-warmWhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- بطاقة معلومات التواصل من دليل الهوية -->
+        <div class="lg:col-span-5 bg-creamCard p-7 sm:p-9 rounded-3xl border border-espresso/10 shadow-card space-y-6">
+          <div>
+            <span class="text-sm font-bold text-olive">زورونا في المقهى</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-espresso mt-1">تواصل معنا</h2>
+            <p class="text-sm text-espresso-soft mt-2">
+              يسعدنا استقبالكم يومياً لتجربة القهوة الطازجة والمخبوزات الدافئة.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base">
+            <!-- الموقع -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-olive/15 text-olive flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-espresso">الموقع</p>
+                <p class="text-espresso-soft">عمّان، الأردن — <span dir="ltr">Amman, Jordan</span></p>
+              </div>
+            </div>
+
+            <!-- الهاتف -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-olive/15 text-olive flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-espresso">الهاتف</p>
+                <p class="text-espresso-soft font-semibold" dir="ltr">+962 7X XXX XXXX</p>
+              </div>
+            </div>
+
+            <!-- البريد الإلكتروني -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-olive/15 text-olive flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-espresso">البريد الإلكتروني</p>
+                <p class="text-espresso-soft font-semibold" dir="ltr">hello@roastroot.example</p>
+              </div>
+            </div>
+
+            <!-- حساب التواصل الاجتماعي -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-olive/15 text-olive flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-espresso">وسائل التواصل الاجتماعي</p>
+                <p class="text-olive font-bold" dir="ltr">@roastandroot</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- أوقات العمل -->
+          <div class="pt-4 border-t border-espresso/10">
+            <p class="font-bold text-espresso mb-2">ساعات العمل اليومية</p>
+            <div class="flex justify-between text-sm text-espresso-soft">
+              <span>السبت – الخميس</span>
+              <span class="font-bold text-espresso">7:30 صباحاً – 11:00 مساءً</span>
+            </div>
+            <div class="flex justify-between text-sm text-espresso-soft mt-1">
+              <span>الجمعة</span>
+              <span class="font-bold text-espresso">9:00 صباحاً – 11:30 مساءً</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- نموذج حجز طاولة أو طلب خاص -->
+        <div class="lg:col-span-7 bg-creamCard p-7 sm:p-9 rounded-3xl border border-espresso/10 shadow-card">
+          <h3 class="text-2xl font-black text-espresso mb-2">احجز طاولتك أو أرسل استفسارك</h3>
+          <p class="text-sm text-espresso-soft mb-6">سواء كنت ترغب في جلسة عمل هادئة أو طلب كميات تحميص للمقاهي والشركات، نحن هنا لخدمتك.</p>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-1.5">الاسم الكامل</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="أدخل اسمك"
+                  class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-espresso/15 focus:border-olive focus:outline-none text-espresso"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-1.5">رقم الهاتف</label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="07X XXX XXXX"
+                  dir="ltr"
+                  class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-espresso/15 focus:border-olive focus:outline-none text-espresso text-right"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-1.5">نوع الطلب</label>
+                <select class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-espresso/15 focus:border-olive focus:outline-none text-espresso">
+                  <option>حجز طاولة في المقهى</option>
+                  <option>طلب حبوب تحميص بالجملة</option>
+                  <option>استفسار عام</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-1.5">التاريخ المفضل</label>
+                <input
+                  type="date"
+                  class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-espresso/15 focus:border-olive focus:outline-none text-espresso"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-espresso mb-1.5">ملاحظاتك</label>
+              <textarea
+                rows="3"
+                placeholder="اكتب تفاصيل حجزك أو استفسارك هنا..."
+                class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-espresso/15 focus:border-olive focus:outline-none text-espresso"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full sm:w-auto bg-espresso hover:bg-olive text-warmWhite font-bold px-8 py-3.5 rounded-xl transition-colors shadow-sm cursor-pointer"
+            >
+              إرسال الطلب
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+  <footer class="bg-espresso text-warmWhite/85 py-12 border-t border-warmWhite/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-warmWhite p-1">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <circle cx="60" cy="60" r="54" stroke="#5E7358" stroke-width="6" fill="#F7F3EB"/>
+              <path d="M36 42 H84 L71 64 H49 L36 42 Z" fill="#5E7358"/>
+              <path d="M47 69 H73 L79 89 C80.5 94 77 98 71 98 H49 C43 98 39.5 94 41 89 L47 69 Z" stroke="#2F241F" stroke-width="5" fill="#F7F3EB"/>
+              <path d="M45.5 83 L73.5 81 L76 89 C77 92.5 74.5 94.5 71 94.5 H49 C45.5 94.5 43 92.5 44 89 L45.5 83 Z" fill="#2F241F"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-black text-warmWhite tracking-wider" dir="ltr">ROAST &amp; ROOT</p>
+            <p class="text-xs text-warmWhite/70">قهوة تضبط إيقاع يومك • عمّان، الأردن</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold">
+          <a href="#home" class="hover:text-olive-light transition-colors">الرئيسية</a>
+          <a href="#story" class="hover:text-olive-light transition-colors">قصتنا</a>
+          <a href="#menu" class="hover:text-olive-light transition-colors">القائمة</a>
+          <a href="#roastery" class="hover:text-olive-light transition-colors">المحمصة</a>
+          <a href="#contact" class="hover:text-olive-light transition-colors">تواصل معنا</a>
+        </div>
+
+        <p class="text-xs text-warmWhite/60 text-center md:text-left">
+          © 2026 ROAST &amp; ROOT. جميع الحقوق محفوظة.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== سلة الطلبات الجانبية (Interactive Cart Drawer) ==================== -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-warmWhite z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- رأس السلة -->
+    <div class="p-6 border-b border-espresso/10 flex items-center justify-between bg-creamCard">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-olive"></span>
+        <h3 class="text-xl font-black text-espresso">سلة طلباتك</h3>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="إغلاق السلة" class="p-2 rounded-xl hover:bg-espresso/10 text-espresso cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- محتوى السلة -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- يتم تعبئتها عبر JavaScript -->
+    </div>
+
+    <!-- تذييل السلة والمجموع -->
+    <div class="p-6 border-t border-espresso/10 bg-creamCard space-y-4">
+      <div class="flex items-center justify-between text-lg font-extrabold text-espresso">
+        <span>المجموع الكلي:</span>
+        <span id="cart-total" class="text-olive">0.00 د.أ</span>
+      </div>
+      <button
+        id="checkout-btn"
+        onclick="checkoutOrder()"
+        class="w-full bg-espresso hover:bg-olive disabled:opacity-40 disabled:pointer-events-none text-warmWhite font-bold py-4 rounded-2xl transition-colors shadow-md cursor-pointer"
+      >
+        تأكيد الطلب الآن
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== صندوق الإشعارات (Toast Notification) ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-espresso text-warmWhite px-5 py-3.5 rounded-2xl shadow-xl border border-olive flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-olive"></span>
+      <p id="toast-message" class="text-sm font-bold"></p>
+    </div>
+  </div>
+
+  <!-- ==================== السكربت التفاعلي ==================== -->
+  <script>
+    // بيانات المنتجات المستوحاة من قائمة ROAST & ROOT
+    const menuItems = [
+      {
+        id: 1,
+        name: 'قهوة مقطرة V60',
+        category: 'specialty',
+        categoryLabel: 'القهوة المختصة',
+        tag: 'إيحاءات زهرية وفاكهية',
+        description: 'تحضير يدوي دقيق يبرز نقاء المحصول الأحادي وتوازن الحموضة والحلاوة.',
+        price: 3.50,
+      },
+      {
+        id: 2,
+        name: 'فلات وايت (Flat White)',
+        category: 'specialty',
+        categoryLabel: 'القهوة المختصة',
+        tag: 'جرعة إسبرسو مزدوجة',
+        description: 'إسبرسو غني محمّص بعناية مع حليب مبخر بقوام مخملي ناعم.',
+        price: 3.25,
+      },
+      {
+        id: 3,
+        name: 'إسبرسو كلاسيكي',
+        category: 'specialty',
+        categoryLabel: 'القهوة المختصة',
+        tag: 'تحميص متوسط داكن',
+        description: 'استخلاص متوازن بكريما ذهبية كثيفة وإيحاءات الشوكولاتة الداكنة والمكسرات.',
+        price: 2.25,
+      },
+      {
+        id: 4,
+        name: 'قهوة عربية أصيلة بالهيل',
+        category: 'arabic',
+        categoryLabel: 'القهوة العربية',
+        tag: 'تُقدم مع التمر الفاخر',
+        description: 'بن عربي محمّص بدرجة شقراء مع الهيل الأخضر الطازج، تعكس كرم الضيافة.',
+        price: 3.00,
+      },
+      {
+        id: 5,
+        name: 'كرواسون الزبدة الفرنسي',
+        category: 'bakery',
+        categoryLabel: 'المخبوزات',
+        tag: 'مخبوز طازج كل صباح',
+        description: 'طبقات هشة ومقرمشة محضّرة بالزبدة الطبيعية 100% ومخبوزة فجراً.',
+        price: 2.50,
+      },
+      {
+        id: 6,
+        name: 'لفائف القرفة الدافئة',
+        category: 'bakery',
+        categoryLabel: 'المخبوزات',
+        tag: 'قرفة سيلانية وسكر بني',
+        description: 'عجينة قطنية طرية ملفوفة بالقرفة العطرية ومغطاة بطبقة خفيفة من الجبن الكريمي.',
+        price: 3.00,
+      },
+      {
+        id: 7,
+        name: 'حبوب إثيوبيا ييرغاتشيف (250غ)',
+        category: 'beans',
+        categoryLabel: 'حبوب التحميص',
+        tag: 'مصدر واحد • تحميص متوسط',
+        description: 'محصول فاخر معبأ في كيس الإسبرسو الداكن للحفاظ على النضارة، بإيحاءات الياسمين والخوخ.',
+        price: 9.50,
+      },
+      {
+        id: 8,
+        name: 'حبوب كولومبيا هويلا (250غ)',
+        category: 'beans',
+        categoryLabel: 'حبوب التحميص',
+        tag: 'مصدر واحد • تحميص متوسط',
+        description: 'قوام ممتلئ وحلاوة الكراميل مع لمسة حمضيات منعشة، مثالية للترشيح والإسبرسو.',
+        price: 9.00,
+      },
+      {
+        id: 9,
+        name: 'دانش التوت والفانيلا',
+        category: 'bakery',
+        categoryLabel: 'المخبوزات',
+        tag: 'مخبوزات اليوم',
+        description: 'عجينة مورقة محشوة بكاسترد الفانيلا الطبيعي ومزينة بالتوت الطازج.',
+        price: 2.75,
+      },
+    ];
+
+    // حالة سلة الطلبات
+    let cart = [];
+
+    // عرض المنتجات حسب التصنيف
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menu-grid');
+      const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-creamCard rounded-3xl p-6 border border-espresso/10 shadow-card hover:shadow-soft hover:border-olive/40 transition-all duration-300 flex flex-col justify-between animate-fade-up">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-olive/15 text-olive">
+                ${item.categoryLabel}
+              </span>
+              <span class="text-xs font-semibold text-espresso-soft">
+                ${item.tag}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-espresso mb-2">${item.name}</h3>
+            <p class="text-sm text-espresso-soft leading-relaxed mb-6">
+              ${item.description}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-espresso/10 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-espresso-soft block">السعر</span>
+              <span class="text-lg font-black text-espresso">${item.price.toFixed(2)} د.أ</span>
+            </div>
+
+            <button
+              onclick="addToCartById(${item.id})"
+              class="inline-flex items-center gap-2 bg-espresso hover:bg-olive text-warmWhite text-sm font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>أضف للسلة</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // تصفية القائمة وتحديث حالة الأزرار
+    function filterMenu(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-creamCard', 'text-espresso', 'border', 'border-espresso/15');
+          btn.classList.add('bg-espresso', 'text-warmWhite');
+        } else {
+          btn.classList.remove('bg-espresso', 'text-warmWhite');
+          btn.classList.add('bg-creamCard', 'text-espresso', 'border', 'border-espresso/15');
+        }
+      });
+      renderMenu(category);
+    }
+
+    // إضافة منتج إلى السلة
+    function addToCartById(id) {
+      const product = menuItems.find(item => item.id === id);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    // تعديل الكمية في السلة
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    // تحديث واجهة السلة والعداد
+    function updateCartUI() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartBadge = document.getElementById('cart-badge');
+      const cartTotal = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      cartBadge.textContent = totalCount;
+      cartTotal.textContent = `${totalPrice.toFixed(2)} د.أ`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-olive/15 text-olive flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="text-lg font-bold text-espresso">سلتك فارغة حالياً</p>
+            <p class="text-sm text-espresso-soft">اختر قهوتك المفضلة أو مخبوزات اليوم من القائمة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="bg-creamCard p-4 rounded-2xl border border-espresso/10 flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <h4 class="font-bold text-espresso text-sm sm:text-base">${item.name}</h4>
+            <p class="text-xs font-semibold text-olive mt-0.5">${(item.price * item.qty).toFixed(2)} د.أ</p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-warmWhite px-2 py-1 rounded-xl border border-espresso/10">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-espresso/10 hover:bg-espresso hover:text-warmWhite font-bold transition-colors cursor-pointer">-</button>
+            <span class="w-6 text-center text-sm font-extrabold">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-espresso/10 hover:bg-espresso hover:text-warmWhite font-bold transition-colors cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // فتح وإغلاق السلة الجانبية
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => drawer.classList.remove('-translate-x-full'), 10);
+      } else {
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    // إتمام الطلب التجريبي
+    function checkoutOrder() {
+      if (cart.length === 0) return;
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+      showToast('شكراً لك! تم استلام طلبك بنجاح وجارٍ تحضيره بكل حب.');
+    }
+
+    // إرسال نموذج التواصل
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('تم إرسال رسالتك بنجاح! سنتواصل معك في أقرب وقت.');
+    }
+
+    // فتح وإغلاق قائمة الجوال
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // إظهار إشعار أنيق أسفل الشاشة
+    let toastTimeout;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = message;
+
+      box.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // التهيئة الأولية عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu('all');
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
